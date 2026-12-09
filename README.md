@@ -1,6 +1,6 @@
 # geo-framework — ERC-8501 Generative Engine Optimization Framework (GEOF)
 
-**Status: v0.3.1 (2026-11-17). ERC-8501 merged into ethereum/ERCs as a Draft on 2026-11-17 (PR #2176, commit 7214b22); reference registry with 50 Foundry tests, JSON Schemas, validator, vectors, two worked cases; Sepolia evidence run complete (43 transactions, both cases).**
+**Status: v0.4.0 (2026-12-10). ERC-8501 merged into ethereum/ERCs as a Draft on 2026-11-17 (PR #2176, commit 7214b22); clock requirement stated directly, `requires` lists ERC-165 only; reference registry with 50 Foundry tests, JSON Schemas, validator, vectors, two worked cases; Sepolia evidence run complete (43 transactions, both cases).**
 
 GEOF is a descriptive framework for how generative engines — answer engines, AI search surfaces, agent runtimes with discovery layers — represent an object, how that representation is measured, and how independent parties exchange and verify the measurements. It lets independent parties declare, for the same object or dissemination process, what they observed; and, when a dissemination intent has been declared, how much of it was attained and how much can be attributed to the dissemination.
 
@@ -18,7 +18,7 @@ GEOF assigns no desirability to any value. It defines no thresholds, weights, ra
 - **Process**: a bounded observation container with versioned closure — the opener freezes a version, anyone commits observations and publishes profiles, late material goes into addenda.
 - **Five value states**: `ABSENT`, `UNOBSERVED`, `NOT_APPLICABLE`, `UNDETERMINABLE`, or a value. `UNOBSERVED` is never zero.
 - **Metric grammar** `geof:<family>/<metric>/vN` over ten families: exposure, presentation, reception, fidelity, seo, access, dynamics, economics, attainment, attribution.
-- **A minimal on-chain registry** (`IGEOFRegistry`, ERC-165 + ERC-6372) that records declarations, observation commitments, closures and profile publications — hashes, URIs, attribution and ordering only.
+- **A minimal on-chain registry** (`IGEOFRegistry`, ERC-165 plus a contract clock: `clock()` / `CLOCK_MODE()`) that records declarations, observation commitments, closures and profile publications — hashes, URIs, attribution and ordering only.
 
 Two applications share the model: **Web GEO** (being cited in AI answers) and **Agentic GEO** (being discovered, invoked and settled by agents).
 
@@ -71,7 +71,7 @@ Solidity 0.8.28, EVM `cancun`, optimizer 200 runs, no via-IR.
 
 ## Relation to adjacent proposals
 
-The ERC text references other frameworks descriptively and requires only ERC-165 and ERC-6372. In this repository the links are named:
+The ERC text references other frameworks descriptively and requires only ERC-165; the contract clock (`clock()` / `CLOCK_MODE()`) is specified in the text itself. In this repository the links are named:
 
 | Proposal | Relation |
 | --- | --- |

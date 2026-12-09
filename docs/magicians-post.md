@@ -41,7 +41,7 @@ ERC pull request: https://github.com/ethereum/ERCs/pull/2176
 2. Attainment and attribution statements must reference an Intent. Base observation stands without one; claims of effectiveness do not.
 3. Representation ends at `INVOKED` (with the actor named: engine or recipient). A purchase, a settled task or a payment is a follow-up observation with a stated link basis, never something the engine "did".
 
-**A minimal registry** (`IGEOFRegistry`, ERC-165 + ERC-6372): `declare`, `declareObject`, `openProcess`, `commitObservations`, `closeProcess`, `openAddendum`, `publishProfile`, plus views. Hashes, URIs, attribution and ordering only.
+**A minimal registry** (`IGEOFRegistry`, ERC-165 plus a contract clock, `clock()` / `CLOCK_MODE()`): `declare`, `declareObject`, `openProcess`, `commitObservations`, `closeProcess`, `openAddendum`, `publishProfile`, plus views. Hashes, URIs, attribution and ordering only.
 
 ## Two worked cases, one framework
 
@@ -58,7 +58,7 @@ Neither case gets a score. Both are walked on chain in the reference tests, and 
 
 ## Relation to adjacent work
 
-Independent of, and mappable to, an information-flow paradigm registry (ERC-8489): a GEO process may span several information flows, and a monthly platform report supports a profile without any single flow being visible. Objects of kind skill / task / agent / registry reference records in an on-chain value registry (ERC-8444). Skill calls (ERC-8338) and task-tender settlements (ERC-8414) are on-chain sources for invocation and follow-up statements. Identity and credit (ERC-8434, ERC-8419), safety adoption (ERC-8468) and dispute resolution (ERC-8471) consume profiles through their own interfaces. The ERC text requires only ERC-165 and ERC-6372.
+Independent of, and mappable to, an information-flow paradigm registry (ERC-8489): a GEO process may span several information flows, and a monthly platform report supports a profile without any single flow being visible. Objects of kind skill / task / agent / registry reference records in an on-chain value registry (ERC-8444). Skill calls (ERC-8338) and task-tender settlements (ERC-8414) are on-chain sources for invocation and follow-up statements. Identity and credit (ERC-8434, ERC-8419), safety adoption (ERC-8468) and dispute resolution (ERC-8471) consume profiles through their own interfaces. The ERC text requires only ERC-165.
 
 ## Status and asks
 

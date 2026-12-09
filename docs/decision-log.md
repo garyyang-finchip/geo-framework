@@ -40,6 +40,10 @@ Design rulings that shaped the skeleton, in the order they were settled. Each en
 
 The editors assigned **ERC-8501** in a review on ethereum/ERCs PR #2176. Files renamed to `ERCS/erc-8501.md` and `assets/erc-8501/`; JSON-LD namespace IRI moved to `https://eips.ethereum.org/EIPS/eip-8501#`; Ethereum Magicians topic 30396 retitled "ERC-8501: Generative Engine Optimization Framework". No example record or vector changed, so every content hash committed on Sepolia still matches.
 
+## Clock requirement stated directly (2026-12)
+
+`requires` now lists ERC-165 only. The contract-clock proposal the text used to cite is being moved to Stagnant (ethereum/ERCs#2198), which under the repository's status rules would block any later status change of this ERC. The Specification now states the requirement itself: `clock()` returns `uint48` and never decreases; `CLOCK_MODE()` describes the clock as a URL query string. The function signatures are unchanged, the reference registry still reports the same interface identifier through ERC-165, and no interface, asset, test or deployment changes. This supersedes the `requires` wording in decision 11.
+
 ## Pending
 
 | # | Question | Skeleton's choice |
